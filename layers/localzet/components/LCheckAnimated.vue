@@ -20,7 +20,8 @@ const props = withDefaults(
 const strokeWidth = computed(() => {
   if (props.size === 'xs' || props.size === 'sm') {
     return '4'
-  } else {
+  }
+  else {
     return '2'
   }
 })
@@ -75,6 +76,8 @@ const strokeWidth = computed(() => {
 </template>
 
 <style scoped>
+@reference '../assets/css/main.css';
+
 .nui-check-animated {
   @apply block rounded-full stroke-current overflow-hidden;
   animation:

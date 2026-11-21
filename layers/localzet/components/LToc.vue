@@ -2,17 +2,12 @@
 const route = useRoute()
 const router = useRouter()
 const activeAnchor = ref('')
+const activeIds = ref<string[]>([])
 const toc = useState<any[]>('localzet-toc', () => [])
 
 const ids = computed(() => toc.value.map(({ id }: any) => `#${id}`))
-
-const { activeIds } = useNinjaScrollspy(
-  {
-    rootMargin: '0px 0px -90% 0px',
-  },
-  () => ids.value,
-)
 const nuxtApp = useNuxtApp()
+let scrollObserver: IntersectionObserver | undefined
 
 if (import.meta.client) {
   // active item when hash change
@@ -39,6 +34,7 @@ if (import.meta.client) {
   onBeforeUnmount(() => {
     stopPage()
     stopTransition()
+    scrollObserver?.disconnect()
   })
 }
 
@@ -51,11 +47,13 @@ function getTocItemClass(item: any) {
 
   if (activeAnchor.value === item.id) {
     classes.push('border-primary-500 text-primary-500')
-  } else if (activeIds.value.includes(item.id)) {
+  }
+  else if (activeIds.value.includes(item.id)) {
     classes.push(
       'border-primary-400 dark:border-primary-600 text-muted-500 dark:text-muted-400 dark:hover:text-muted-300 hover:text-muted-400',
     )
-  } else {
+  }
+  else {
     classes.push(
       'border-muted-200 dark:border-muted-800 text-muted-500 dark:text-muted-400 dark:hover:text-muted-300 hover:text-muted-400',
     )
@@ -76,6 +74,35 @@ async function loadTocItemFromDom() {
       label: 'dataset' in el && (el.dataset as any)?.tocLabel,
     }
   })
+
+  observeAnchors()
+}
+
+function observeAnchors() {
+  if (!import.meta.client || typeof IntersectionObserver === 'undefined') {
+    return
+  }
+
+  scrollObserver?.disconnect()
+  const anchors = ids.value
+    .map(id => document.querySelector<HTMLElement>(id))
+    .filter((element): element is HTMLElement => element !== null)
+  const activeAnchors = new Set(activeIds.value)
+
+  scrollObserver = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (entry.isIntersecting) {
+        activeAnchors.add(entry.target.id)
+      }
+      else {
+        activeAnchors.delete(entry.target.id)
+      }
+    }
+
+    activeIds.value = [...activeAnchors]
+  }, { rootMargin: '0px 0px -90% 0px' })
+
+  anchors.forEach(anchor => scrollObserver?.observe(anchor))
 }
 
 function focus(id: string) {
@@ -96,13 +123,13 @@ function focus(id: string) {
   <div class="flex flex-col justify-between">
     <div v-if="toc.length" class="w-52">
       <div
-        class="font-heading text-muted-800 mb-6 text-xs font-semibold uppercase leading-tight dark:text-white"
+        class="mb-6 font-heading text-xs leading-tight font-semibold text-muted-800 uppercase dark:text-white"
       >
         <span>On this page</span>
       </div>
 
       <nav
-        class="nui-slimscroll-opaque relative max-h-[calc(100vh_-_220px)] overflow-y-auto overflow-x-hidden pb-10 font-sans text-[0.8rem] font-medium"
+        class="relative nui-slimscroll-opaque max-h-[calc(100vh-220px)] overflow-x-hidden overflow-y-auto pb-10 font-sans text-[0.8rem] font-medium"
       >
         <ul>
           <li v-for="item in toc" :key="item.id">

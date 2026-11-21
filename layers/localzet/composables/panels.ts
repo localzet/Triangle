@@ -5,7 +5,7 @@ interface Panel {
   component?: string
   props?: Record<string, any>
   position?: 'left' | 'right' | 'top' | 'bottom'
-  size: 'sm' | 'md'
+  size?: 'sm' | 'md'
   overlay?: boolean
 }
 

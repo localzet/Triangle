@@ -3,14 +3,14 @@ import { useIconnav } from '../composables/iconnav'
 
 const props = withDefaults(
   defineProps<{
-    display:
+    display?:
       | 'condensed'
       | 'horizontal-scroll'
       | 'expanded-sm'
       | 'expanded-md'
       | 'expanded-lg'
       | 'expanded-xl'
-    position: 'fixed' | 'absolute'
+    position?: 'fixed' | 'absolute'
   }>(),
   {
     display: 'expanded-lg',
@@ -27,7 +27,7 @@ const router = useRouter()
 
 <template>
   <div
-    class="dark:bg-muted-950 border-muted-200 dark:border-muted-800 left-0 top-0 z-40 w-full border-b bg-white transition-all duration-300"
+    class="top-0 left-0 z-40 w-full border-b border-muted-200 bg-white transition-all duration-300 dark:border-muted-800 dark:bg-muted-950"
     :class="[
       props.position === 'fixed' && 'fixed',
       props.position === 'absolute' && 'absolute',
@@ -76,11 +76,11 @@ const router = useRouter()
               "
             >
               <div
-                class="text-muted-400 group-hover:bg-muted-100 group-hover:text-muted-600 dark:group-hover:bg-muted-800 dark:group-hover:text-muted-300 relative mx-auto flex size-11 items-center justify-center rounded-xl transition-colors duration-300"
+                class="relative mx-auto flex size-11 items-center justify-center rounded-xl text-muted-400 transition-colors duration-300 group-hover:bg-muted-100 group-hover:text-muted-600 dark:group-hover:bg-muted-800 dark:group-hover:text-muted-300"
               >
                 <Icon :name="item.icon.name" :class="item.icon.class" />
               </div>
-              <p class="text-muted-400 w-full text-center font-sans text-xs">
+              <p class="w-full text-center font-sans text-xs text-muted-400">
                 {{ item.name }}
               </p>
             </button>
@@ -91,11 +91,11 @@ const router = useRouter()
               exact-active-class="[&>div]:!bg-primary-500/10 dark:[&>div]:!bg-primary-500/20 [&>div]:!text-primary-500 [&>p]:!text-primary-500"
             >
               <div
-                class="text-muted-400 group-hover:bg-muted-100 group-hover:text-muted-600 dark:group-hover:bg-muted-800 dark:group-hover:text-muted-300 relative mx-auto flex size-11 items-center justify-center rounded-xl transition-colors duration-300"
+                class="relative mx-auto flex size-11 items-center justify-center rounded-xl text-muted-400 transition-colors duration-300 group-hover:bg-muted-100 group-hover:text-muted-600 dark:group-hover:bg-muted-800 dark:group-hover:text-muted-300"
               >
                 <Icon :name="item.icon.name" :class="item.icon.class" />
               </div>
-              <p class="text-muted-400 w-full text-center font-sans text-xs">
+              <p class="w-full text-center font-sans text-xs text-muted-400">
                 {{ item.name }}
               </p>
             </NuxtLink>
@@ -106,11 +106,11 @@ const router = useRouter()
               @click="item.click"
             >
               <div
-                class="text-muted-400 group-hover:bg-muted-100 group-hover:text-muted-600 dark:group-hover:bg-muted-800 dark:group-hover:text-muted-300 relative mx-auto flex size-11 items-center justify-center rounded-xl transition-colors duration-300"
+                class="relative mx-auto flex size-11 items-center justify-center rounded-xl text-muted-400 transition-colors duration-300 group-hover:bg-muted-100 group-hover:text-muted-600 dark:group-hover:bg-muted-800 dark:group-hover:text-muted-300"
               >
                 <Icon :name="item.icon.name" :class="item.icon.class" />
               </div>
-              <p class="text-muted-400 w-full text-center font-sans text-xs">
+              <p class="w-full text-center font-sans text-xs text-muted-400">
                 {{ item.name }}
               </p>
             </button>
@@ -147,7 +147,7 @@ const router = useRouter()
           "
         >
           <div
-            class="text-muted-400 group-hover:bg-muted-100 group-hover:text-muted-600 dark:group-hover:bg-muted-700 dark:group-hover:text-muted-300 relative mx-auto flex size-12 items-center justify-center rounded-xl transition-colors duration-300"
+            class="relative mx-auto flex size-12 items-center justify-center rounded-xl text-muted-400 transition-colors duration-300 group-hover:bg-muted-100 group-hover:text-muted-600 dark:group-hover:bg-muted-700 dark:group-hover:text-muted-300"
           >
             <Icon :name="item.icon.name" :class="item.icon.class" />
           </div>
@@ -159,7 +159,7 @@ const router = useRouter()
           exact-active-class="[&>div]:!bg-primary-500/10 [&>div]:!text-primary-500 [&>p]:!text-primary-500"
         >
           <div
-            class="text-muted-400 group-hover:bg-muted-100 group-hover:text-muted-600 dark:group-hover:bg-muted-700 dark:group-hover:text-muted-300 relative mx-auto flex size-12 items-center justify-center rounded-xl transition-colors duration-300"
+            class="relative mx-auto flex size-12 items-center justify-center rounded-xl text-muted-400 transition-colors duration-300 group-hover:bg-muted-100 group-hover:text-muted-600 dark:group-hover:bg-muted-700 dark:group-hover:text-muted-300"
           >
             <Icon :name="item.icon.name" :class="item.icon.class" />
           </div>
@@ -171,7 +171,7 @@ const router = useRouter()
           @click="item.click"
         >
           <div
-            class="text-muted-400 group-hover:bg-muted-100 group-hover:text-muted-600 dark:group-hover:bg-muted-700 dark:group-hover:text-muted-300 relative mx-auto flex size-12 items-center justify-center rounded-xl transition-colors duration-300"
+            class="relative mx-auto flex size-12 items-center justify-center rounded-xl text-muted-400 transition-colors duration-300 group-hover:bg-muted-100 group-hover:text-muted-600 dark:group-hover:bg-muted-700 dark:group-hover:text-muted-300"
           >
             <Icon :name="item.icon.name" :class="item.icon.class" />
           </div>
@@ -195,7 +195,7 @@ const router = useRouter()
           v-for="(item, index) in selectedMenuItem?.children"
           :key="index"
           :to="item.to"
-          class="text-muted-400 hover:text-muted-500 dark:text-muted-600 dark:hover:text-muted-400 ltablet:pt-5 flex items-center justify-center border-b-2 border-transparent p-3 text-center transition-colors duration-300 lg:pt-5"
+          class="ltablet:pt-5 flex items-center justify-center border-b-2 border-transparent p-3 text-center text-muted-400 transition-colors duration-300 hover:text-muted-500 lg:pt-5 dark:text-muted-600 dark:hover:text-muted-400"
           exact-active-class="!border-primary-500 !text-muted-800 dark:!text-muted-100"
         >
           <BaseText size="sm">
@@ -209,7 +209,7 @@ const router = useRouter()
       >
         <button
           type="button"
-          class="bg-muted-100 dark:bg-muted-900 border-muted-100 dark:border-muted-800 text-muted-400 dark:text-muted-500 hover:text-primary-500 dark:hover:text-primary-500 group flex items-center gap-2 rounded-xl border py-1 pe-1 ps-3"
+          class="group flex items-center gap-2 rounded-xl border border-muted-100 bg-muted-100 py-1 ps-3 pe-1 text-muted-400 hover:text-primary-500 dark:border-muted-800 dark:bg-muted-900 dark:text-muted-500 dark:hover:text-primary-500"
           aria-label="Open search"
           @click="isSearchOpen = true"
         >
@@ -218,7 +218,7 @@ const router = useRouter()
             class="size-4 motion-safe:transition-colors motion-safe:duration-300"
           />
           <span
-            class="dark:bg-muted-800 border-muted-200 dark:border-muted-700 group-hover:text-muted-600 dark:group-hover:text-muted-100 rounded-lg border bg-white px-2 py-0.5 shadow motion-safe:transition-colors motion-safe:duration-300"
+            class="rounded-lg border border-muted-200 bg-white px-2 py-0.5 shadow group-hover:text-muted-600 motion-safe:transition-colors motion-safe:duration-300 dark:border-muted-700 dark:bg-muted-800 dark:group-hover:text-muted-100"
           >
             <kbd class="font-sans text-sm tracking-wide">
               {{ metaKey }} + k

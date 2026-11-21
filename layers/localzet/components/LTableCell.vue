@@ -13,7 +13,7 @@ const props = withDefaults(
 
 <template>
   <td
-    class="font-alt whitespace-nowrap text-sm"
+    class="font-alt text-sm whitespace-nowrap"
     :class="[
       props.light
         ? 'text-muted-500 dark:text-white'

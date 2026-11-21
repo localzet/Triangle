@@ -19,12 +19,12 @@ const props = defineProps<{
     /**
      * The name of the icon to display.
      */
-    icon?: string | undefined
+    icon?: string
 
     /**
      * The URL of the image to display.
      */
-    image?: string | undefined
+    image?: string
   }[]
 
   /**
@@ -76,7 +76,7 @@ const props = defineProps<{
           <BaseIconBox
             v-if="stat.icon && !stat.image"
             size="xs"
-            class="bg-primary-100 text-primary-500 dark:bg-primary-600 me-2 dark:text-white"
+            class="me-2 bg-primary-100 text-primary-500 dark:bg-primary-600 dark:text-white"
             color="none"
           >
             <Icon :name="stat.icon" class="size-4" />
@@ -108,7 +108,7 @@ const props = defineProps<{
           <BaseAvatar
             :src="props.image"
             size="lg"
-            class="mx-auto !block"
+            class="mx-auto block!"
           />
           <div>
             <BaseHeading
@@ -129,7 +129,7 @@ const props = defineProps<{
     </div>
     <NuxtLink
       :to="props.to"
-      class="bg-muted-100 dark:bg-muted-800 group flex items-center justify-between rounded-b-lg p-4"
+      class="group flex items-center justify-between rounded-b-lg bg-muted-100 p-4 dark:bg-muted-800"
     >
       <div
         class="flow-root rounded-md transition duration-150 ease-in-out focus:outline-none"
@@ -150,7 +150,7 @@ const props = defineProps<{
       <span class="flex items-center">
         <NuxtLink
           to="#"
-          class="text-primary-500 me-1 font-sans text-sm font-medium underline-offset-4 outline-none transition-colors hover:underline"
+          class="me-1 font-sans text-sm font-medium text-primary-500 underline-offset-4 transition-colors outline-none hover:underline"
         >
           {{ props.linkLabel }}
         </NuxtLink>

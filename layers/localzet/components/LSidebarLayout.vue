@@ -49,7 +49,8 @@ const wrapperClass = computed(() => {
 
   if (isOpen.value) {
     list.push('xl:max-w-[calc(100%_-_300px)] xl:ms-[300px]')
-  } else {
+  }
+  else {
     list.push('xl:max-w-[calc(100%_-_80px)] xl:ms-[80px]')
   }
 
@@ -62,7 +63,7 @@ const wrapperClass = computed(() => {
 </script>
 
 <template>
-  <div class="bg-muted-100 dark:bg-muted-900 pb-20">
+  <div class="bg-muted-100 pb-20 dark:bg-muted-900">
     <slot name="sidebar">
       <LSidebarNavigation
         v-if="sidebarEnabled"
@@ -85,7 +86,7 @@ const wrapperClass = computed(() => {
       <div
         role="button"
         tabindex="0"
-        class="bg-muted-800 dark:bg-muted-900 fixed start-0 top-0 z-[59] block size-full transition-opacity duration-300 lg:hidden"
+        class="fixed inset-s-0 top-0 z-59 block size-full bg-muted-800 transition-opacity duration-300 lg:hidden dark:bg-muted-900"
         :class="
           isOpen
             ? 'opacity-50 dark:opacity-75'
@@ -99,7 +100,7 @@ const wrapperClass = computed(() => {
       <div
         :class="[
           props.horizontalScroll && 'mx-auto w-full',
-            !props.horizontalScroll &&
+          !props.horizontalScroll &&
             'mx-auto w-full max-w-7xl',
         ]"
       >

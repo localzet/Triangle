@@ -12,7 +12,6 @@ const props = withDefaults(
   {
     id: undefined,
     level: undefined,
-    label: undefined,
     prefix: '#',
     prefixClasses:
       'opacity-0 group-hover/toc:opacity-100 group-focus/toc:opacity-100 group-visible/toc:opacity-100 leading-6 text-primary-300 absolute -start-5 top-0',
@@ -22,12 +21,12 @@ const props = withDefaults(
   },
 )
 
-const slug = computed(() =>
-  props.label
+const slug = computed(() => {
+  return props.label
     .toLowerCase()
     .replace(/\s+/g, '-')
-    .replace(/[^\w-]+/g, ''),
-)
+    .replace(/[^\w-]+/g, '')
+})
 
 const anchor = computed(() => props.id || slug.value)
 </script>
@@ -38,7 +37,7 @@ const anchor = computed(() => props.id || slug.value)
     :to="`#${anchor}`"
     :data-toc-level="props.level"
     :data-toc-label="props.label"
-    class="localzet-toc-anchor nui-focus group/toc relative"
+    class="localzet-toc-anchor group/toc nui-focus relative"
     :style="{ scrollMarginTop: '1.5rem' }"
   >
     <span

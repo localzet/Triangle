@@ -1,5 +1,5 @@
 import { klona } from 'klona'
-import type { InjectionKey, UnwrapRef, MaybeRefOrGetter } from 'vue'
+import type { InjectionKey, MaybeRefOrGetter, Ref, UnwrapRef } from 'vue'
 
 type WithId<T> = T & { id: number }
 
@@ -75,7 +75,11 @@ export function provideMultiStepForm<
   DATA extends Record<string, any> = Record<string, any>,
   META extends Record<string, any> = Record<string, any>,
 >(rules: MultiStepFormConfig<DATA, META>): MultiStepFormContext<DATA, META> {
-  const data = ref<DATA>(klona(toValue(rules.initialState)))
+  if (rules.steps.length === 0) {
+    throw new Error('A multi-step form must define at least one step.')
+  }
+
+  const data = ref(klona(toValue(rules.initialState))) as Ref<UnwrapRef<DATA>>
   const errors = ref<{
     message: string
     fields: Record<string, string | undefined>
@@ -96,7 +100,15 @@ export function provideMultiStepForm<
   const currentStepId = computed(() => steps.value.find(
     step => step.to === router.currentRoute.value.path,
   )?.id ?? 0)
-  const currentStep = computed(() => steps.value[currentStepId.value])
+  const currentStep = computed(() => {
+    const step = steps.value[currentStepId.value]
+
+    if (!step) {
+      throw new Error('The current multi-step form step does not exist.')
+    }
+
+    return step
+  })
   const isLastStep = computed(() => currentStepId.value === totalSteps.value - 1)
 
   const context: MultiStepFormContext<DATA, META> = {
@@ -124,15 +136,15 @@ export function provideMultiStepForm<
   }
 
   function getNextStep(id = currentStepId.value) {
-    return getStep(id + 1)
+    return getStep(id + 1) ?? null
   }
   function getPrevStep(id = currentStepId.value) {
-    return getStep(id - 1)
+    return getStep(id - 1) ?? null
   }
   function getStep(id = currentStepId.value) {
     return steps.value[id]
   }
-  async function goToStep(step?: StepForm<DATA, META>) {
+  async function goToStep(step?: WithId<StepForm<DATA, META>>) {
     if (step) {
       await router.push(step.to)
     }

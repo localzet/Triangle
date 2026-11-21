@@ -62,7 +62,7 @@ const mainClass = computed(() => {
 
 <template>
   <div>
-    <div class="dark:bg-muted-900 bg-muted-50 pb-20">
+    <div class="bg-muted-50 pb-20 dark:bg-muted-900">
       <slot name="navigation">
         <LIconnavNavigation
           v-if="iconnavEnabled"
@@ -86,7 +86,7 @@ const mainClass = computed(() => {
               as="h1"
               size="lg"
               weight="light"
-              class="text-muted-800 hidden md:block dark:text-white"
+              class="hidden text-muted-800 md:block dark:text-white"
             >
               <slot name="title">
                 {{ route.meta.title }}

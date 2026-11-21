@@ -1,0 +1,35 @@
+name: Bug report
+description: Report a reproducible Triangle defect
+title: "bug: "
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: "Do not include secrets, personal data, or production traffic. Report security issues privately under SECURITY.md."
+  - type: input
+    id: version
+    attributes:
+      label: Triangle version or commit
+      placeholder: "v2.0.0 or commit SHA"
+    validations:
+      required: true
+  - type: input
+    id: runtime
+    attributes:
+      label: Node.js and pnpm versions
+      placeholder: "node --version; pnpm --version"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Include the smallest reproducible example and exact command.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected and observed behavior
+    validations:
+      required: true

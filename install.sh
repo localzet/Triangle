@@ -1,45 +1,65 @@
-#!/bin/bash
+#!/usr/bin/env bash
 
-red='\033[0;31m'
-green='\033[0;32m'
-yellow='\033[0;33m'
-plain='\033[0m'
+set -euo pipefail
 
-function LOGE() {
-    echo -e "${red}$*${plain}"
-}
+target_input="${1:-.}"
+mkdir -p "$target_input"
+target_dir="$(cd "$target_input" && pwd)"
 
-function LOGI() {
-    echo -e "${green}$*${plain}"
-}
-
-cur_dir=$(pwd)
-LOGI "Запуск..."
-
-tag_version=$(curl -Ls "https://api.github.com/repos/localzet/Triangle/releases/latest" | grep '"tag_name":' | sed -E 's/.*"([^"]+)".*/\1/')
-
-if [[ ! -n "$tag_version" ]]; then
-    LOGE "Ошибка получения версии Triangle, возможно, это связано с ограничениями API Github, попробуйте позже"
+if [[ -n "$(find "$target_dir" -mindepth 1 -maxdepth 1 -print -quit)" ]]; then
+    printf 'Target directory must be empty: %s\n' "$target_dir" >&2
     exit 1
 fi
 
-echo -e "Получена версия Triangle: ${tag_version}, загрузка..."
-wget -N --no-check-certificate -O ${cur_dir}/${tag_version}.tar.gz https://github.com/localzet/Triangle/archive/refs/tags/${tag_version}.tar.gz
+for command_name in curl git node npm; do
+    if ! command -v "$command_name" >/dev/null 2>&1; then
+        printf 'Required command is missing: %s\n' "$command_name" >&2
+        exit 1
+    fi
+done
 
-if [[ $? -ne 0 ]]; then
-    LOGE "Ошибка загрузки Triangle, пожалуйста, убедитесь, что ваш сервер имеет доступ к Github"
+node -e '
+const [major, minor, patch] = process.versions.node.split(".").map(Number)
+const supported = (major === 22 && (minor > 22 || (minor === 22 && patch >= 3)))
+  || (major === 24 && minor >= 15)
+  || major >= 26
+
+if (!supported) {
+  console.error("Triangle requires Node.js ^22.22.3, ^24.15.0, or >=26.0.0.")
+  process.exit(1)
+}
+'
+
+release_json="$(curl -fsSL --retry 3 --connect-timeout 10 --max-time 30 \
+    https://api.github.com/repos/localzet/Triangle/releases/latest)"
+tag_version="$(printf '%s' "$release_json" | node -e '
+let input = ""
+process.stdin.setEncoding("utf8")
+process.stdin.on("data", chunk => input += chunk)
+process.stdin.on("end", () => {
+  try {
+    const tag = JSON.parse(input).tag_name
+    if (typeof tag === "string") process.stdout.write(tag)
+  } catch {
+    process.exitCode = 1
+  }
+})
+')"
+
+if [[ ! "$tag_version" =~ ^v?[0-9]+\.[0-9]+\.[0-9]+([.-][0-9A-Za-z.-]+)?$ ]]; then
+    printf 'GitHub returned an invalid Triangle release tag.\n' >&2
     exit 1
 fi
 
-tar zxvf ${tag_version}.tar.gz
-rm ${tag_version}.tar.gz -f
+temporary_dir="$(mktemp -d "${TMPDIR:-/tmp}/triangle-install.XXXXXX")"
+trap 'rm -rf "$temporary_dir"' EXIT
 
-dir_name="Triangle-${tag_version#v}"
-shopt -s dotglob
-mv ${cur_dir}/${dir_name}/* ${cur_dir}/
-shopt -u dotglob
-rm ${cur_dir}/${dir_name} -R
+git clone --quiet --depth 1 --single-branch --branch "$tag_version" \
+    https://github.com/localzet/Triangle.git "$temporary_dir/source"
+rm -rf "$temporary_dir/source/.git"
+cp -a "$temporary_dir/source/." "$target_dir/"
 
-pnpm install
+cd "$target_dir"
+npm exec --yes --package=pnpm@12.21.0 -- pnpm install --frozen-lockfile
 
-LOGI "Загрузка завершена..."
+printf 'Triangle %s installed in %s\n' "$tag_version" "$target_dir"

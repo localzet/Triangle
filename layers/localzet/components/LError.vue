@@ -41,7 +41,7 @@ const showStackTrace = ref(true)
       :title="title"
       :subtitle="description"
       image-size="md"
-      class="relative !items-end"
+      class="relative items-end!"
     >
       <template #image>
         <component
@@ -53,7 +53,7 @@ const showStackTrace = ref(true)
 
       <div class="mt-4">
         <div
-          class="text-muted-400/20 dark:text-muted-400/10 absolute inset-x-0 top-1/3 -translate-y-1/2 text-[13rem] font-bold sm:text-[20rem]"
+          class="absolute inset-x-0 top-1/3 -translate-y-1/2 text-[13rem] font-bold text-muted-400/20 sm:text-[20rem] dark:text-muted-400/10"
         >
           <span>{{ props.error?.statusCode }}</span>
         </div>
@@ -62,7 +62,7 @@ const showStackTrace = ref(true)
         >
           <BaseButton
             rounded="lg"
-            class="mx-auto !h-12 w-full max-w-[160px] items-center gap-2"
+            class="mx-auto h-12! w-full max-w-40 items-center gap-2"
             @click="handleError"
           >
             <Icon name="feather:arrow-left" />
@@ -72,10 +72,10 @@ const showStackTrace = ref(true)
             <BaseButton
               color="muted"
               rounded="lg"
-              class="mx-auto !h-12 w-full max-w-[160px]"
+              class="mx-auto h-12! w-full max-w-40"
               @click="retry"
             >
-              <Icon name="feather:refresh-cw" class="h-3 w-3" />
+              <Icon name="feather:refresh-cw" class="size-3" />
               <span>Clear Error</span>
             </BaseButton>
           </DevOnly>
@@ -97,13 +97,17 @@ const showStackTrace = ref(true)
         <BaseCard
           v-focus
           rounded="lg"
-          class="nui-focus nui-text-700 group relative mx-auto mt-6 max-w-3xl border-2 border-dashed p-8 hover:border-solid"
+          class="group nui-text-700 nui-focus relative mx-auto mt-6 max-w-3xl border-2 border-dashed p-8 hover:border-solid"
           tabindex="0"
         >
           <div
             class="mb-3 flex items-center justify-start gap-1 opacity-30 transition-opacity duration-300 group-hover:opacity-100 group-focus:opacity-100"
           >
-            <BaseTag v-if="props.error.statusCode" color="danger" size="sm">
+            <BaseTag
+              v-if="props.error.statusCode"
+              color="danger"
+              size="sm"
+            >
               {{ props.error.statusCode }}
             </BaseTag>
             <BaseTag
@@ -116,12 +120,16 @@ const showStackTrace = ref(true)
             </BaseTag>
           </div>
           <div class="mb-4 flex items-center gap-2">
-            <BaseIconBox color="danger" rounded="full" size="md">
-              <Icon name="ph:skull-duotone" class="h-6 w-6" />
+            <BaseIconBox
+              color="danger"
+              rounded="full"
+              size="md"
+            >
+              <Icon name="ph:skull-duotone" class="size-6" />
             </BaseIconBox>
             <div>
               <h4
-                class="text-danger-500 font-mono text-lg font-medium [overflow-wrap:anywhere]"
+                class="font-mono text-lg font-medium wrap-anywhere text-danger-500"
               >
                 {{ props.error.message }}
               </h4>
@@ -134,9 +142,9 @@ const showStackTrace = ref(true)
           <!-- eslint-disable vue/no-v-html -->
           <div
             v-if="props.error.stack"
-            class="mt-6 overflow-auto whitespace-pre p-2 font-mono text-sm opacity-60 transition-all duration-300 group-hover:opacity-100 group-focus:opacity-100"
+            class="mt-6 overflow-auto p-2 font-mono text-sm whitespace-pre opacity-60 transition-all duration-300 group-hover:opacity-100 group-focus:opacity-100"
             v-html="props.error.stack"
-          ></div>
+          />
           <!-- eslint-enable vue/no-v-html -->
         </BaseCard>
       </div>
@@ -145,6 +153,8 @@ const showStackTrace = ref(true)
 </template>
 
 <style>
+@reference '../assets/css/main.css';
+
 .stack {
   @apply text-sm;
 }

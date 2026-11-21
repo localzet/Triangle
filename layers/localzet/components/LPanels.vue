@@ -54,12 +54,12 @@ watch(
             :is="resolveComponentOrNative(current.component)"
             v-bind="currentProps"
             v-if="current?.component"
-            class="xs:max-w-full fixed top-0 z-[100] h-full"
+            class="xs:max-w-full fixed top-0 z-100 h-full"
             :class="[
-              current.position === 'left' ? 'start-0' : 'end-0',
+              current.position === 'left' ? 'inset-s-0' : 'inset-e-0',
 
               current.size === 'sm' && 'w-96',
-              current.size === 'md' && 'w-[460px]',
+              current.size === 'md' && 'w-115',
             ]"
           />
         </Suspense>
@@ -69,7 +69,7 @@ watch(
     <div
       role="button"
       tabindex="0"
-      class="bg-muted-800/60 fixed start-0 top-0 z-[99] size-full cursor-pointer transition-opacity duration-300"
+      class="fixed inset-s-0 top-0 z-99 size-full cursor-pointer bg-muted-800/60 transition-opacity duration-300"
       :class="
         current && showOverlay
           ? 'opacity-100 pointer-events-auto'

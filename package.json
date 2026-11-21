@@ -1,9 +1,9 @@
 {
   "name": "@localzet/triangle",
-  "version": "1.5.0",
+  "version": "2.0.0",
   "type": "module",
   "main": "./nuxt.config.ts",
-  "packageManager": "pnpm@8.14.0",
+  "packageManager": "pnpm@12.21.0",
   "keywords": [
     "localzet",
     "triangle",
@@ -25,8 +25,8 @@
   },
   "homepage": "https://github.com/localzet/Triangle",
   "engines": {
-    "node": ">=18",
-    "pnpm": ">=8"
+    "node": "^22.22.3 || ^24.15.0 || >=26.0.0",
+    "pnpm": ">=12.21.0"
   },
   "workspaces": [
     "app",
@@ -38,27 +38,32 @@
     "generate": "pnpm --filter=app generate",
     "electron": "pnpm --filter=app electron",
     "clean:all": "pnpm -r clean && rimraf .nuxt .output node_modules",
-    "test": "run-p test:*",
+    "test": "run-s test:lint test:audit test:unit test:tsc build test:integration",
+    "test:audit": "pnpm audit",
+    "test:integration": "node --test tests/integration/*.test.mjs",
+    "test:unit": "node --test tests/unit.test.mjs",
     "test:tsc": "pnpm --filter=app typecheck",
     "test:lint": "eslint .",
-    "lint": "run-s lint:eslint:fix",
-    "lint:eslint:fix": "eslint --fix ."
+    "lint": "eslint .",
+    "lint:fix": "eslint --fix ."
   },
   "devDependencies": {
-    "@stylistic/eslint-plugin": "^1.5.4",
-    "@typescript-eslint/eslint-plugin": "7.6.0",
-    "eslint": "8.57.0",
-    "eslint-plugin-sonarjs": "^0.25.1",
-    "eslint-plugin-tailwindcss": "3.15.1",
-    "eslint-plugin-vue": "9.24.1",
-    "eslint-plugin-vuejs-accessibility": "2.2.1",
-    "lint-staged": "15.2.2",
-    "npm-run-all": "4.1.5",
-    "rimraf": "5.0.5",
-    "std-env": "3.7.0",
-    "tailwindcss": "3.4.3",
-    "typescript": "5.4.5",
-    "vue-tsc": "2.0.12"
+    "@eslint/js": "10.0.1",
+    "@stylistic/eslint-plugin": "5.10.0",
+    "@typescript-eslint/eslint-plugin": "8.73.0",
+    "@typescript-eslint/parser": "8.73.0",
+    "eslint": "10.15.0",
+    "eslint-plugin-sonarjs": "4.2.2",
+    "eslint-plugin-tailwindcss": "4.4.0",
+    "eslint-plugin-vue": "10.12.1",
+    "eslint-plugin-vuejs-accessibility": "2.6.3",
+    "lint-staged": "17.6.1",
+    "npm-run-all2": "9.0.4",
+    "rimraf": "6.1.4",
+    "std-env": "4.3.0",
+    "tailwindcss": "4.3.5",
+    "typescript": "5.9.3",
+    "vue-tsc": "3.3.14"
   },
   "gitHooks": {
     "pre-commit": "lint-staged"
@@ -67,17 +72,6 @@
     "*.(ts|vue)": [
       "eslint --fix"
     ]
-  },
-  "pnpm": {
-    "peerDependencyRules": {
-      "ignoreMissing": [
-        "postcss",
-        "vue",
-        "vite",
-        "@unhead/vue",
-        "webpack"
-      ]
-    }
   },
   "publishConfig": {
     "access": "public"

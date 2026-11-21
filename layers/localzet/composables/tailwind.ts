@@ -1,14 +1,14 @@
 import type { MaybeRefOrGetter } from 'vue'
 import { useCssVar, useMediaQuery } from '@vueuse/core'
 
-const rgbRe = /(\d+) (\d+) (\d+)/
-
 function convertRGBToHex(color: string) {
-  const [, r, g, b] = color.match(rgbRe) || []
-  const red = Number(r).toString(16)
-  const green = Number(g).toString(16)
-  const blue = Number(b).toString(16)
-  return `#${red}${green}${blue}`
+  const channels = color.trim().split(/\s+/).map(Number)
+
+  if (channels.length !== 3 || channels.some(channel => !Number.isInteger(channel) || channel < 0 || channel > 255)) {
+    return color
+  }
+
+  return `#${channels.map(channel => channel.toString(16).padStart(2, '0')).join('')}`
 }
 
 function useCssVarWithRGB(name: MaybeRefOrGetter<string>) {
@@ -19,8 +19,11 @@ function useCssVarWithRGB(name: MaybeRefOrGetter<string>) {
   const color = useCssVar(name, document.documentElement)
 
   return computed(() => {
-    if (color.value && rgbRe.test(color.value)) {
-      return convertRGBToHex(color.value)
+    if (color.value) {
+      const converted = convertRGBToHex(color.value)
+      if (converted !== color.value) {
+        return converted
+      }
     }
 
     return color.value
@@ -30,7 +33,7 @@ function useCssVarWithRGB(name: MaybeRefOrGetter<string>) {
 /**
  * This function is used to expose Tailwind colors as reactive variables.
  *
- * @see layers/localzet/tailwind/plugin-expose-colors.ts
+ * @see layers/localzet/assets/css/main.css
  */
 export function useTailwindColors() {
   const primary = useCssVarWithRGB('--color-primary-500')

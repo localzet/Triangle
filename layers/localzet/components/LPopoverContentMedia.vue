@@ -52,8 +52,7 @@ const props = defineProps<{
           <div class="flex w-full rounded-lg p-2">
             <BaseIconBox
               size="xs"
-              variant="pastel"
-              color="primary"
+              variant="primary"
               rounded="none"
               mask="blob"
             >
@@ -78,7 +77,7 @@ const props = defineProps<{
         <BaseText
           size="xs"
           lead="tight"
-          class="text-muted-400 line-clamp-3 ps-2"
+          class="line-clamp-3 ps-2 text-muted-400"
         >
           {{ props.text }}
         </BaseText>
@@ -88,20 +87,20 @@ const props = defineProps<{
           <div class="flex flex-col gap-2">
             <img
               :src="props.images[0]"
-              class="bg-muted-100 h-16 rounded object-cover"
+              class="h-16 rounded bg-muted-100 object-cover"
               alt="popover image"
-            />
+            >
             <div class="grid grid-cols-2 gap-x-2">
               <img
                 :src="props.images[1]"
-                class="bg-muted-100 h-12 rounded object-cover"
+                class="h-12 rounded bg-muted-100 object-cover"
                 alt="popover image"
-              />
+              >
               <img
                 :src="props.images[2]"
-                class="bg-muted-100 h-12 rounded object-cover"
+                class="h-12 rounded bg-muted-100 object-cover"
                 alt="popover image"
-              />
+              >
             </div>
           </div>
         </div>
@@ -109,7 +108,7 @@ const props = defineProps<{
     </div>
     <NuxtLink
       :to="props.to"
-      class="bg-muted-100 dark:bg-muted-800 group flex items-center justify-between rounded-b-lg p-4 outline-none"
+      class="group flex items-center justify-between rounded-b-lg bg-muted-100 p-4 outline-none dark:bg-muted-800"
     >
       <div
         class="flow-root rounded-md transition duration-150 ease-in-out focus:outline-none"
@@ -129,7 +128,7 @@ const props = defineProps<{
       </div>
       <span class="flex items-center">
         <span
-          class="text-primary-500 me-1 font-sans text-sm font-medium underline-offset-4 transition-colors hover:underline"
+          class="me-1 font-sans text-sm font-medium text-primary-500 underline-offset-4 transition-colors hover:underline"
         >
           {{ props.linkLabel }}
         </span>

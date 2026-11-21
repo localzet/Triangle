@@ -1,19 +1,18 @@
 <script setup lang="ts">
 import { useTopnav } from '../composables/topnav'
 
-
 const props = withDefaults(
   defineProps<{
     topnav?: boolean
     toolbar?: boolean
     circularMenu?: boolean
     display?:
-  | 'condensed'
-  | 'horizontal-scroll'
-  | 'expanded-sm'
-  | 'expanded-md'
-  | 'expanded-lg'
-  | 'expanded-xl'
+      | 'condensed'
+      | 'horizontal-scroll'
+      | 'expanded-sm'
+      | 'expanded-md'
+      | 'expanded-lg'
+      | 'expanded-xl'
   }>(),
   {
     topnav: true,
@@ -54,7 +53,7 @@ const mainClass = computed(() => {
 
 <template>
   <div>
-    <div class="dark:bg-muted-900 bg-muted-50 pb-20">
+    <div class="bg-muted-50 pb-20 dark:bg-muted-900">
       <slot name="navigation">
         <LTopnavNavigation
           v-if="topnavEnabled"
@@ -76,18 +75,20 @@ const mainClass = computed(() => {
               as="h1"
               size="lg"
               weight="light"
-              class="text-muted-800 hidden md:block dark:text-white"
+              class="hidden text-muted-800 md:block dark:text-white"
             >
-              <slot name="title">{{ route.meta.title }}</slot>
+              <slot name="title">
+                {{ route.meta.title }}
+              </slot>
             </BaseHeading>
             <component
               :is="resolveComponentOrNative(config?.navigation?.header?.component)"
               v-if="config?.navigation?.header?.component"
               v-bind="config?.navigation?.header?.props"
-            ></component>
+            />
             <div class="flex items-center justify-center md:hidden">
               <button type="button" @click="isMobileOpen = true">
-                <Icon name="lucide:menu" class="text-muted-400 size-6" />
+                <Icon name="lucide:menu" class="size-6 text-muted-400" />
               </button>
             </div>
           </div>
@@ -130,7 +131,6 @@ const mainClass = computed(() => {
       <LTopnavCircularMenu v-if="circularMenuEnabled" />
     </div>
 
-
-    <LTopnavFooter v-if="config?.footer?.enabled" :display="props.display"  />
+    <LTopnavFooter v-if="config?.footer?.enabled" :display="props.display" />
   </div>
 </template>

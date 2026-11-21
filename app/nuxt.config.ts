@@ -1,4 +1,7 @@
 export default defineNuxtConfig({
+  // Keep the existing flat source tree inside this workspace package.
+  srcDir: '.',
+
   extends: [
     /**
      * This extends the base Localzet layer.

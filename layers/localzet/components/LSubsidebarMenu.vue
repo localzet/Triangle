@@ -14,10 +14,7 @@ interface NavigationGroupCollapseLink {
     icon: string
   }[]
 }
-type NavigationItem =
-  | NavigationGroupSeparator
-  | NavigationGroupLink
-  | NavigationGroupCollapseLink
+type NavigationItem = NavigationGroupSeparator | NavigationGroupLink | NavigationGroupCollapseLink
 
 const props = defineProps<{
   navigation: NavigationItem[]

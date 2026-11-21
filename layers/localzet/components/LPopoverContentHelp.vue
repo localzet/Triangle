@@ -42,6 +42,26 @@ const props = withDefaults(
     iconColor: 'primary',
   },
 )
+
+const iconColorClass = computed(() => {
+  const classes = {
+    'default': 'bg-muted-100 text-muted-600 dark:bg-muted-800 dark:text-muted-200',
+    'none': '',
+    'light': 'bg-white text-muted-600 dark:bg-muted-800 dark:text-muted-200',
+    'dark': 'bg-muted-900 text-white dark:bg-white dark:text-muted-900',
+    'muted': 'bg-muted-100 text-muted-600 dark:bg-muted-800 dark:text-muted-200',
+    'black': 'bg-black text-white',
+    'primary': 'bg-primary-100 text-primary-700 dark:bg-primary-500/20 dark:text-primary-300',
+    'info': 'bg-info-100 text-info-700 dark:bg-info-500/20 dark:text-info-300',
+    'success': 'bg-success-100 text-success-700 dark:bg-success-500/20 dark:text-success-300',
+    'warning': 'bg-warning-100 text-warning-700 dark:bg-warning-500/20 dark:text-warning-300',
+    'danger': 'bg-danger-100 text-danger-700 dark:bg-danger-500/20 dark:text-danger-300',
+    'default-contrast': 'bg-muted-200 text-muted-900 dark:bg-muted-700 dark:text-white',
+    'muted-contrast': 'bg-muted-300 text-muted-900 dark:bg-muted-700 dark:text-white',
+  }
+
+  return classes[props.iconColor ?? 'primary']
+})
 </script>
 
 <template>
@@ -50,11 +70,10 @@ const props = withDefaults(
       <div class="flex w-full">
         <BaseIconBox
           size="xs"
-          variant="pastel"
+          variant="none"
           rounded="none"
           mask="blob"
-          class="dark:text-white"
-          :color="props.iconColor"
+          :class="iconColorClass"
         >
           <Icon :name="props.icon" class="size-5" />
         </BaseIconBox>

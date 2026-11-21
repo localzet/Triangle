@@ -14,7 +14,7 @@ const props = withDefaults(
 
 <template>
   <div
-    class="text-muted-400 p-4 font-sans text-xs font-medium uppercase"
+    class="p-4 font-sans text-xs font-medium text-muted-400 uppercase"
     :class="[
       props.type === 'grow' && 'md:grow',
       props.type === 'shrink' && 'md:shrink',

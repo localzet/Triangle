@@ -12,17 +12,17 @@ const props = withDefaults(
   },
 )
 
-const hasUpperChar = computed(() => /[A-Z]/.test(props.value) ?? false)
-const hasLowerChar = computed(() => /[a-z]/.test(props.value) ?? false)
+const hasUpperChar = computed(() => /[A-Z]/.test(props.value))
+const hasLowerChar = computed(() => /[a-z]/.test(props.value))
 const hasSpecialChar = computed(
-  () => /[!"#$%&'()*+,-./:;<=>?@[\\\]^_`{|}~]/.test(props.value) ?? false,
+  () => /[!"#$%&'()*+,-./:;<=>?@[\\\]^_`{|}~]/.test(props.value),
 )
-const hasNumberChar = computed(() => /[0-9]/.test(props.value) ?? false)
+const hasNumberChar = computed(() => /\d/.test(props.value))
 const hasMinLength = computed(
-  () => props.value.length >= props.minLength ?? false,
+  () => props.value.length >= props.minLength,
 )
 const hasGoodLength = computed(
-  () => props.value.length >= props.goodLength ?? false,
+  () => props.value.length >= props.goodLength,
 )
 const strength = computed(() => {
   if (!hasMinLength.value) {
@@ -70,7 +70,7 @@ const checks = computed(() => [
 <template>
   <div class="group/password-strength relative cursor-pointer">
     <div
-      class="border-muted-200 dark:border-muted-700 shadow-muted-300/30 dark:shadow-muted-800/20 dark:bg-muted-800 pointer-events-none absolute left-0 top-4 z-20 rounded-lg border bg-white p-6 opacity-0 shadow-xl transition-opacity duration-300 group-hover/password-strength:pointer-events-auto group-hover/password-strength:opacity-100"
+      class="pointer-events-none absolute top-4 left-0 z-20 rounded-lg border border-muted-200 bg-white p-6 opacity-0 shadow-xl shadow-muted-300/30 transition-opacity duration-300 group-hover/password-strength:pointer-events-auto group-hover/password-strength:opacity-100 dark:border-muted-700 dark:bg-muted-800 dark:shadow-muted-800/20"
     >
       <ul class="flex flex-col gap-4">
         <li
@@ -91,12 +91,12 @@ const checks = computed(() => [
             <Icon
               v-if="check.valid"
               name="ion:checkmark-circle-outline"
-              class="text-success-400 dark:text-success-500 size-4"
+              class="size-4 text-success-400 dark:text-success-500"
             />
             <Icon
               v-else
               name="ion:close-circle-outline"
-              class="text-danger-400 dark:text-danger-500 size-4"
+              class="size-4 text-danger-400 dark:text-danger-500"
             />
           </span>
         </li>

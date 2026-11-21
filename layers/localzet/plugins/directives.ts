@@ -9,7 +9,7 @@ export default defineNuxtPlugin(async (nuxtApp) => {
       console.log('v-focus?', value)
       if (value === false) {
         return
-      }      // If the element is not focusable, find the first focusable child
+      } // If the element is not focusable, find the first focusable child
       if (el && el.tabIndex === -1) {
         const focusable = el.querySelector<HTMLElement>(
           'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])',
