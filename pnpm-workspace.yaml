@@ -15,5 +15,6 @@ peerDependencyRules:
     - webpack
 
 overrides:
-  'eslint-plugin-sonarjs>minimatch': 11.0.9
-  'readdir-glob>minimatch': 11.0.9
+  'eslint-plugin-sonarjs>minimatch': 11.0.10
+  'readdir-glob>minimatch': 11.0.10
+  tar: 8.0.3
