@@ -19,11 +19,11 @@
     "@shuriken-ui/nuxt": "3.1.5",
     "klona": "^2.0.6",
     "magic-string": "0.30.9",
-    "nuxt": "^3.19.0"
+    "nuxt": "^4.6.4"
   },
   "devDependencies": {
     "@nuxt/kit": "^3.11.2",
-    "@nuxt/schema": "^3.11.2",
+    "@nuxt/schema": "^4.6.4",
     "@vueuse/core": "^10.9.0",
     "defu": "^6.1.4",
     "vue": "^3.4.21",
