@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Float } from '@headlessui-float/vue'
-import { FocusTrap, Popover, PopoverButton, PopoverPanel } from '@headlessui/vue'
+import { Popover, PopoverButton, PopoverPanel } from '@headlessui/vue'
 
 const props = withDefaults(
   defineProps<{
@@ -92,20 +92,20 @@ const placementValue = computed(() => {
       <PopoverPanel
         class="absolute z-10 mt-3 w-screen"
         :class="[
-            props.size === 'sm' && 'max-w-[240px]',
-            props.size === 'md' && 'max-w-xs',
-            props.orientation === 'start' && '-start-3',
-            props.orientation === 'end' && '-end-3',
-          ]"
+          props.size === 'sm' && 'max-w-60',
+          props.size === 'md' && 'max-w-xs',
+          props.orientation === 'start' && '-inset-s-3',
+          props.orientation === 'end' && '-inset-e-3',
+        ]"
       >
         <div
-          class="border-muted-200 after:border-muted-200 dark:border-muted-600 dark:bg-muted-700 dark:after:border-muted-600 dark:after:bg-muted-700 shadow-muted-300/30 dark:shadow-muted-800/20 relative w-full rounded-lg border bg-white shadow-xl after:absolute after:-top-2 after:h-4 after:w-4 after:rotate-[-135deg] after:border-b after:border-r after:bg-white after:content-['']"
+          class="relative w-full rounded-lg border border-muted-200 bg-white shadow-xl shadow-muted-300/30 after:absolute after:-top-2 after:size-4 after:rotate-[-135deg] after:border-r after:border-b after:border-muted-200 after:bg-white after:content-[''] dark:border-muted-600 dark:bg-muted-700 dark:shadow-muted-800/20 dark:after:border-muted-600 dark:after:bg-muted-700"
           :class="[
-              props.orientation === 'start' && 'after:start-6',
-              props.orientation === 'end' && 'after:end-6',
-            ]"
+            props.orientation === 'start' && 'after:inset-s-6',
+            props.orientation === 'end' && 'after:inset-e-6',
+          ]"
         >
-          <slot name="content"></slot>
+          <slot name="content" />
         </div>
       </PopoverPanel>
     </Float>

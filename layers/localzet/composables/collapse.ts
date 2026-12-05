@@ -97,14 +97,15 @@ export function useCollapse() {
     const { lg } = useTailwindBreakpoints()
     if (lg.value) {
       isOpen.value = !isOpen.value
-    } else {
+    }
+    else {
       isMobileOpen.value = !isMobileOpen.value
     }
   }
 
   if (import.meta.client) {
     const route = useRoute()
-    const { lg, xl } = useTailwindBreakpoints()
+    const { lg } = useTailwindBreakpoints()
     watch(lg, (isLg) => {
       if (isLg) {
         isMobileOpen.value = false

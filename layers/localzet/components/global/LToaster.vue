@@ -90,7 +90,7 @@ const iconClasses = computed(() => {
 
 <template>
   <BaseCard
-    class="dark:bg-muted-900 pointer-events-auto relative z-[200] flex border bg-white shadow-md"
+    class="pointer-events-auto relative z-200 flex border bg-white shadow-md dark:bg-muted-900"
     :class="wrapperClasses"
   >
     <div class="absolute inset-x-0 bottom-0 h-1">
@@ -100,10 +100,10 @@ const iconClasses = computed(() => {
         :style="{
           width: `${percent * 100}%`,
         }"
-      ></div>
+      />
     </div>
 
-    <div v-if="props.closable" class="absolute end-2 top-2">
+    <div v-if="props.closable" class="absolute inset-e-2 top-2">
       <BaseButtonClose @click="state.close" />
     </div>
 
@@ -112,18 +112,22 @@ const iconClasses = computed(() => {
       class="flex w-16 items-center justify-center rounded-s-lg"
       :class="iconBgClasses"
     >
-      <Icon :name="props.icon" class="h-6 w-6" :class="iconClasses" />
+      <Icon
+        :name="props.icon"
+        class="size-6"
+        :class="iconClasses"
+      />
     </div>
-    <div class="text-md min-w-[220px] max-w-xl py-4 pe-12 ps-8">
+    <div class="text-md max-w-xl min-w-55 py-4 ps-8 pe-12">
       <strong
         v-if="props.title"
-        class="text-semibold font-heading maw-w-lg block truncate"
+        class="text-semibold maw-w-lg block truncate font-heading"
       >
         {{ props.title }}
       </strong>
       <p
         v-if="props.message"
-        class="text-muted-600 dark:text-muted-400 whitespace-pre-wrap"
+        class="whitespace-pre-wrap text-muted-600 dark:text-muted-400"
       >
         {{ props.message }}
       </p>

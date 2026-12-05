@@ -1,0 +1,23 @@
+@import 'tailwindcss';
+@import '@shuriken-ui/nuxt';
+
+@source '../../';
+
+@theme {
+  --font-sans: 'Inter Variable', sans-serif;
+  --font-heading: 'Inter Variable', sans-serif;
+  --font-alt: 'Karla Variable', sans-serif;
+  --font-mono: 'Fira Code Variable', ui-monospace, monospace;
+
+  --color-danger-50: var(--color-destructive-50);
+  --color-danger-100: var(--color-destructive-100);
+  --color-danger-200: var(--color-destructive-200);
+  --color-danger-300: var(--color-destructive-300);
+  --color-danger-400: var(--color-destructive-400);
+  --color-danger-500: var(--color-destructive-500);
+  --color-danger-600: var(--color-destructive-600);
+  --color-danger-700: var(--color-destructive-700);
+  --color-danger-800: var(--color-destructive-800);
+  --color-danger-900: var(--color-destructive-900);
+  --color-danger-950: var(--color-destructive-950);
+}

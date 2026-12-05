@@ -69,17 +69,17 @@ function onLinkClick() {
       @click.stop.prevent="onDropClick"
     >
       <span
-        class="text-muted-400 group-hover:text-primary-500 relative inline-flex items-center gap-2 font-sans text-sm transition-colors duration-300"
+        class="relative inline-flex items-center gap-2 font-sans text-sm text-muted-400 transition-colors duration-300 group-hover:text-primary-500"
       >
         <span
           v-if="hasActiveChild"
-          class="bg-primary-500 absolute -start-3 top-2 size-1 rounded-full"
-        ></span>
+          class="absolute -inset-s-3 top-2 size-1 rounded-full bg-primary-500"
+        />
         <span>{{ props.name }}</span>
       </span>
       <Icon
         name="feather:chevron-down"
-        class="text-muted-400 ms-auto block size-4 transition-transform duration-300"
+        class="ms-auto block size-4 text-muted-400 transition-transform duration-300"
         :class="{
           'group-focus-within:rotate-180': !open,
           'rotate-180': open,
@@ -106,7 +106,7 @@ function onLinkClick() {
             :class="{
               'text-primary-500': isChildActive(link),
             }"
-            class="nui-focus text-muted-400 hover:text-primary-500 focus:text-primary-500 flex w-full items-center ps-3 transition-colors duration-300"
+            class="nui-focus flex w-full items-center ps-3 text-muted-400 transition-colors duration-300 hover:text-primary-500 focus:text-primary-500"
             @click.passive="onLinkClick"
           >
             <Icon :name="link.icon" class="me-2 size-5" />

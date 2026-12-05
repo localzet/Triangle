@@ -61,13 +61,19 @@ const keydownListener = (event: KeyboardEvent) => {
 let touchstartScreenY = 0
 const touchstartListener = (event: TouchEvent) => {
   event.stopPropagation()
-  touchstartScreenY = event.changedTouches[0].screenY
+  const touch = event.changedTouches.item(0)
+  if (!touch) return
+
+  touchstartScreenY = touch.screenY
 }
 
 const touchmoveListener = (event: TouchEvent) => {
   event.stopPropagation()
 
-  y = touchstartScreenY - event.changedTouches[0].screenY
+  const touch = event.changedTouches.item(0)
+  if (!touch) return
+
+  y = touchstartScreenY - touch.screenY
 
   if (modalRef.value) {
     modalRef.value.style.transform = `translateY(${-y}px)`
@@ -201,7 +207,7 @@ onBeforeUnmount(() => {
           v-if="isZoomed"
           role="button"
           tabindex="0"
-          class="dark:bg-muted-900 fixed inset-0 z-[9999] bg-white"
+          class="fixed inset-0 z-9999 bg-white dark:bg-muted-900"
           @click="unzoom"
         />
       </Transition>
@@ -216,7 +222,7 @@ onBeforeUnmount(() => {
           ref="modalRef"
           role="button"
           tabindex="0"
-          class="fixed z-[99999] flex cursor-zoom-out select-none items-center justify-center transition-[height,width,top,left] duration-300"
+          class="fixed z-99999 flex cursor-zoom-out items-center justify-center transition-[height,width,top,left] duration-300 select-none"
           @click="unzoom"
           @keydown.enter="() => unzoom()"
         >

@@ -38,7 +38,8 @@ const mainClass = computed(() => {
 
   if (isOpen.value) {
     list.push('lg:max-w-[calc(100%_-_280px)] lg:ms-[280px]')
-  } else {
+  }
+  else {
     list.push('lg:max-w-[calc(100%_-_80px)] lg:ms-[80px]')
   }
 
@@ -51,13 +52,13 @@ const mainClass = computed(() => {
 </script>
 
 <template>
-  <div class="bg-muted-100 dark:bg-muted-900 pb-20">
+  <div class="bg-muted-100 pb-20 dark:bg-muted-900">
     <slot name="navigation">
       <LCollapseNavigation v-if="collapseEnabled" />
       <div
         role="button"
         tabindex="0"
-        class="bg-muted-800 dark:bg-muted-900 fixed start-0 top-0 z-[59] block size-full transition-opacity duration-300 lg:hidden"
+        class="fixed inset-s-0 top-0 z-59 block size-full bg-muted-800 transition-opacity duration-300 lg:hidden dark:bg-muted-900"
         :class="
           isMobileOpen
             ? 'opacity-50 dark:opacity-75'
@@ -83,7 +84,9 @@ const mainClass = computed(() => {
             :collapse="props.collapse"
             :horizontal-scroll="props.horizontalScroll"
           >
-            <template #title><slot name="toolbar-title"/></template>
+            <template #title>
+              <slot name="toolbar-title" />
+            </template>
           </LCollapseToolbar>
         </slot>
 

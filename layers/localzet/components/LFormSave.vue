@@ -12,7 +12,7 @@ const props = withDefaults(
 const emits = defineEmits<{
   reset: []
 }>()
-const { x, y } = useNinjaWindowScroll()
+const { x, y } = useNuiWindowScroll()
 </script>
 
 <template>
@@ -27,10 +27,10 @@ const { x, y } = useNinjaWindowScroll()
     >
       <div
         v-if="y > 120"
-        class="fixed inset-x-0 bottom-6 z-40 mx-auto w-full max-w-[304px]"
+        class="fixed inset-x-0 bottom-6 z-40 mx-auto w-full max-w-76"
       >
         <BaseCard
-          class="shadow-muted-300/30 dark:shadow-muted-800/30 flex items-center justify-between gap-2 rounded-2xl p-4 shadow-xl"
+          class="flex items-center justify-between gap-2 rounded-2xl p-4 shadow-xl shadow-muted-300/30 dark:shadow-muted-800/30"
           :rounded="props.rounded === 'full' ? 'lg' : props.rounded"
         >
           <slot>

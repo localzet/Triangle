@@ -107,12 +107,12 @@ export function useSidebar() {
       currentName.value = item.title
       if (!import.meta.client) {
         isOpen.value = Boolean(currentName.value)
-      } else {
+      }
+      else {
         const isXl = useTailwindBreakpoints().xl.value
         isOpen.value = Boolean(currentName.value) && isXl
       }
     }
-    return
   }
 
   function setup() {
@@ -149,7 +149,8 @@ export function useSidebar() {
           if (xl.value) {
             isOpen.value = true
           }
-        } else {
+        }
+        else {
           isOpen.value = false
         }
       },

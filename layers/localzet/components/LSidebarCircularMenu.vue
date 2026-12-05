@@ -1,5 +1,5 @@
 <script setup lang="ts">
-const { y } = useNinjaWindowScroll()
+const { y } = useNuiWindowScroll()
 const app = useAppConfig()
 
 const isOpened = ref(false)
@@ -24,17 +24,17 @@ const tools = computed(() => {
 
 <template>
   <div
-    class="after:bg-primary-600 after:shadow-primary-500/50 dark:after:shadow-muted-800/10 fixed end-[1em] top-[0.6em] z-[90] transition-transform duration-300 after:absolute after:end-0 after:top-0 after:block after:size-12 after:rounded-full after:shadow-lg after:transition-transform after:duration-300 after:content-['']"
+    class="fixed inset-e-[1em] top-[0.6em] z-90 transition-transform duration-300 after:absolute after:inset-e-0 after:top-0 after:block after:size-12 after:rounded-full after:bg-primary-600 after:shadow-lg after:shadow-primary-500/50 after:transition-transform after:duration-300 after:content-[''] dark:after:shadow-muted-800/10"
     :class="[
       isOpened
-        ? 'after:ease-[cubic-bezier(0.68, 1.55, 0.265, 1)] after:scale-[5.5]'
+        ? 'after:ease-[cubic-bezier(0.68, 1.55, 0.265, 1)] after:scale-5.5'
         : '',
       isScrolled ? '' : '-translate-y-24',
     ]"
   >
     <button
       type="button"
-      class="bg-primary-500 shadow-primary-500/50 dark:shadow-muted-800/10 relative z-30 flex size-12 items-center justify-center rounded-full text-white shadow-lg"
+      class="relative z-30 flex size-12 items-center justify-center rounded-full bg-primary-500 text-white shadow-lg shadow-primary-500/50 dark:shadow-muted-800/10"
       @click="isOpened = !isOpened"
     >
       <span
@@ -42,15 +42,15 @@ const tools = computed(() => {
         :class="isOpened ? 'scale-90 top-0' : '-top-0.5'"
       >
         <span
-          class="bg-muted-50 absolute block h-0.5 w-full transition-all duration-300"
+          class="absolute block h-0.5 w-full bg-muted-50 transition-all duration-300"
           :class="isOpened ? '-rotate-45 top-1' : 'top-0.5'"
         />
         <span
-          class="bg-muted-50 absolute top-1/2 block h-0.5 w-full transition-all duration-300"
+          class="absolute top-1/2 block h-0.5 w-full bg-muted-50 transition-all duration-300"
           :class="isOpened ? 'opacity-0 translate-x-4' : ''"
         />
         <span
-          class="bg-muted-50 absolute block h-0.5 w-full transition-all duration-300"
+          class="absolute block h-0.5 w-full bg-muted-50 transition-all duration-300"
           :class="isOpened ? 'rotate-45 bottom-1.5' : 'bottom-0'"
         />
       </span>
@@ -61,7 +61,7 @@ const tools = computed(() => {
         <div
           v-if="tool.component"
           :key="tool.component"
-          class="absolute end-[0.2em] top-[0.2em] z-20 flex items-center justify-center transition-all duration-300"
+          class="absolute inset-e-[0.2em] top-[0.2em] z-20 flex items-center justify-center transition-all duration-300"
           :class="isOpened ? toolOffsets[idx] : 'translate-x-0 translate-y-0'"
         >
           <component

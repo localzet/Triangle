@@ -3,14 +3,14 @@ import { useTopnav } from '../composables/topnav'
 
 const props = withDefaults(
   defineProps<{
-    display:
+    display?:
       | 'condensed'
       | 'horizontal-scroll'
       | 'expanded-sm'
       | 'expanded-md'
       | 'expanded-lg'
       | 'expanded-xl'
-    position: 'fixed' | 'absolute'
+    position?: 'fixed' | 'absolute'
   }>(),
   {
     display: 'expanded-md',
@@ -23,7 +23,7 @@ const app = useAppConfig()
 
 <template>
   <div
-    class="dark:bg-muted-800 border-muted-200 dark:border-muted-700 left-0 top-0 z-40 w-full border-b bg-white transition-all duration-300"
+    class="top-0 left-0 z-40 w-full border-b border-muted-200 bg-white transition-all duration-300 dark:border-muted-700 dark:bg-muted-800"
     :class="[
       props.position === 'fixed' && 'fixed',
       props.position === 'absolute' && 'absolute',
@@ -50,7 +50,7 @@ const app = useAppConfig()
           <slot />
         </div>
         <div
-          class="dark:bg-muted-800 fixed start-0 top-0 z-20 w-full grow items-center bg-white p-3 md:static md:z-0 md:block md:w-auto md:bg-transparent md:p-0"
+          class="fixed inset-s-0 top-0 z-20 w-full grow items-center bg-white p-3 md:static md:z-0 md:block md:w-auto md:bg-transparent md:p-0 dark:bg-muted-800"
           :class="isMobileOpen ? 'flex' : 'hidden'"
         >
           <div class="me-auto block md:hidden">
@@ -61,7 +61,9 @@ const app = useAppConfig()
             />
           </div>
           <slot name="toolbar">
-            <BaseButton to="#" color="primary">Get Started</BaseButton>
+            <BaseButton to="#" color="primary">
+              Get Started
+            </BaseButton>
           </slot>
         </div>
       </div>
@@ -83,7 +85,7 @@ const app = useAppConfig()
           v-for="(item, index) in menuItems"
           :key="index"
           :to="item.to"
-          class="text-muted-400 hover:text-muted-500 dark:text-muted-500 dark:hover:text-muted-400 flex items-center justify-center border-b-2 border-transparent p-3 text-center transition-colors duration-300"
+          class="flex items-center justify-center border-b-2 border-transparent p-3 text-center text-muted-400 transition-colors duration-300 hover:text-muted-500 dark:text-muted-500 dark:hover:text-muted-400"
           exact-active-class="!border-primary-500 !text-muted-800 dark:!text-muted-100"
         >
           <BaseText size="sm">{{ item.name }}</BaseText>

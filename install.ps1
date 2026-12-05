@@ -1,60 +1,76 @@
-# Установка кодировки консоли
-[Console]::OutputEncoding = [System.Text.Encoding]::UTF8
+param(
+    [string]$TargetPath = "."
+)
 
-# Цвета для логирования
-$red = [char]27 + "[0;31m"
-$green = [char]27 + "[0;32m"
-$yellow = [char]27 + "[0;33m"
-$plain = [char]27 + "[0m"
+$ErrorActionPreference = "Stop"
+$target = [System.IO.Path]::GetFullPath($TargetPath)
 
-function LOGE {
-    param ([string]$message)
-    Write-Host "$red$message$plain"
+if (-not (Test-Path -LiteralPath $target)) {
+    New-Item -ItemType Directory -Path $target | Out-Null
 }
 
-function LOGI {
-    param ([string]$message)
-    Write-Host "$green$message$plain"
+if (-not (Get-Item -LiteralPath $target).PSIsContainer) {
+    throw "Target path must be a directory: $target"
 }
 
-$cur_dir = Get-Location
-LOGI "Запуск..."
-
-$tag_version = Invoke-RestMethod -Uri "https://api.github.com/repos/localzet/Triangle/releases/latest" | Select-Object -ExpandProperty tag_name
-
-if (-Not $tag_version) {
-    LOGE "Ошибка получения версии Triangle, возможно, это связано с ограничениями API Github, попробуйте позже"
-    exit 1
+if (Get-ChildItem -LiteralPath $target -Force | Select-Object -First 1) {
+    throw "Target directory must be empty: $target"
 }
 
-LOGI "Получена версия Triangle: $tag_version, загрузка..."
+foreach ($commandName in @("git", "node", "npm")) {
+    if (-not (Get-Command $commandName -ErrorAction SilentlyContinue)) {
+        throw "Required command is missing: $commandName"
+    }
+}
 
-$url = "https://github.com/localzet/Triangle/archive/refs/tags/$tag_version.tar.gz"
-$output = "$cur_dir\$tag_version.tar.gz"
+$nodeVersion = [Version](node -p "process.versions.node")
+$supportedNode = ($nodeVersion.Major -eq 22 -and $nodeVersion -ge [Version]"22.22.3") -or
+    ($nodeVersion.Major -eq 24 -and $nodeVersion -ge [Version]"24.15.0") -or
+    ($nodeVersion.Major -ge 26)
+
+if (-not $supportedNode) {
+    throw "Triangle requires Node.js ^22.22.3, ^24.15.0, or >=26.0.0."
+}
+
+$release = Invoke-RestMethod `
+    -Uri "https://api.github.com/repos/localzet/Triangle/releases/latest" `
+    -Headers @{ "User-Agent" = "Triangle-installer" } `
+    -TimeoutSec 30
+$tag = [string]$release.tag_name
+
+if ($tag -notmatch '^v?[0-9]+\.[0-9]+\.[0-9]+([.-][0-9A-Za-z.-]+)?$') {
+    throw "GitHub returned an invalid Triangle release tag."
+}
+
+$temporaryDirectory = Join-Path ([System.IO.Path]::GetTempPath()) ("triangle-install-" + [guid]::NewGuid())
+$source = Join-Path $temporaryDirectory "source"
 
 try {
-    $webClient = New-Object System.Net.WebClient
-    $webClient.Encoding = [System.Text.Encoding]::UTF8
-    $webClient.DownloadFile($url, $output)
-    LOGI "Файл успешно загружен в $output"
-} catch {
-    LOGE "Ошибка загрузки файла: $($_.Exception.Message)"
-    exit 1
-}
-
-tar -zxvf "$output"
-Remove-Item "$output" -Force
-
-$dir_name = "Triangle-$($tag_version.Substring(1))"
-Get-ChildItem "$cur_dir\$dir_name\*" -Recurse | ForEach-Object {
-    $dest = Join-Path -Path $cur_dir -ChildPath $_.Name
-    if (Test-Path $dest) {
-        Remove-Item -Path $dest -Force
+    New-Item -ItemType Directory -Path $temporaryDirectory | Out-Null
+    git clone --quiet --depth 1 --single-branch --branch $tag `
+        "https://github.com/localzet/Triangle.git" $source
+    if ($LASTEXITCODE -ne 0) {
+        throw "Could not download Triangle release $tag."
     }
-    Move-Item -Path $_.FullName -Destination $cur_dir
+
+    Remove-Item -LiteralPath (Join-Path $source ".git") -Recurse -Force
+    Get-ChildItem -LiteralPath $source -Force | ForEach-Object {
+        Copy-Item -LiteralPath $_.FullName -Destination $target -Recurse -Force
+    }
+
+    Push-Location $target
+    try {
+        npm exec --yes --package=pnpm@12.21.0 -- pnpm install --frozen-lockfile
+        if ($LASTEXITCODE -ne 0) {
+            throw "pnpm install failed with exit code $LASTEXITCODE."
+        }
+    } finally {
+        Pop-Location
+    }
+
+    Write-Host "Triangle $tag installed in $target"
+} finally {
+    if (Test-Path -LiteralPath $temporaryDirectory) {
+        Remove-Item -LiteralPath $temporaryDirectory -Recurse -Force
+    }
 }
-Remove-Item "$cur_dir\$dir_name" -Recurse
-
-pnpm install
-
-LOGI "Загрузка завершена..."

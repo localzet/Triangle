@@ -25,11 +25,11 @@ const endSidebars = computed(
 
 <template>
   <div
-    class="pointer-events-none fixed start-0 top-0 z-[60] flex h-full xl:z-10"
+    class="pointer-events-none fixed inset-s-0 top-0 z-60 flex h-full xl:z-10"
   >
     <!-- Icon sidebar -->
     <div
-      class="border-muted-200 dark:border-muted-700 dark:bg-muted-800 pointer-events-auto relative z-20 flex h-full w-[80px] flex-col border-r bg-white transition-all duration-300"
+      class="pointer-events-auto relative z-20 flex h-full w-20 flex-col border-r border-muted-200 bg-white transition-all duration-300 dark:border-muted-700 dark:bg-muted-800"
       :class="
         isOpen
           ? ''

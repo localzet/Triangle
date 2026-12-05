@@ -66,7 +66,8 @@ const dialogClasses = computed(() => {
   if (props.classes.dialog) {
     if (Array.isArray(props.classes.dialog)) {
       classes.push(...props.classes.dialog)
-    } else {
+    }
+    else {
       classes.push(props.classes.dialog)
     }
   }
@@ -112,9 +113,17 @@ const dialogClasses = computed(() => {
 </script>
 
 <template>
-  <TransitionRoot appear :show="props.open" as="template">
-    <div class="fixed inset-0 z-[9999] flex items-center justify-center">
-      <Dialog class="relative z-[9999]" as="div" @close="emit('close')">
+  <TransitionRoot
+    appear
+    :show="props.open"
+    as="template"
+  >
+    <div class="fixed inset-0 z-9999 flex items-center justify-center">
+      <Dialog
+        class="relative z-9999"
+        as="div"
+        @close="emit('close')"
+      >
         <TransitionChild
           as="template"
           enter="duration-300 ease-out"
@@ -124,7 +133,7 @@ const dialogClasses = computed(() => {
           leave-from="opacity-100"
           leave-to="opacity-0"
         >
-          <div class="bg-muted-800/70 dark:bg-muted-900/80 fixed inset-0"></div>
+          <div class="fixed inset-0 bg-muted-800/70 dark:bg-muted-900/80" />
         </TransitionChild>
 
         <div class="fixed inset-0">
@@ -143,10 +152,10 @@ const dialogClasses = computed(() => {
               leave-to="opacity-0 scale-95"
             >
               <DialogPanel
-                class="dark:bg-muted-800 w-full bg-white text-left align-middle shadow-xl transition-all"
+                class="w-full bg-white text-left align-middle shadow-xl transition-all dark:bg-muted-800"
                 :class="dialogClasses"
               >
-                <slot name="header"/>
+                <slot name="header" />
 
                 <slot />
 
@@ -159,7 +168,7 @@ const dialogClasses = computed(() => {
                     props.footerAlign === 'between' && 'justify-between',
                   ]"
                 >
-                  <slot name="footer"></slot>
+                  <slot name="footer" />
                 </div>
               </DialogPanel>
             </TransitionChild>

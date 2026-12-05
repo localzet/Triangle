@@ -22,7 +22,7 @@ const subsidebarEnabled = computed(() => {
 <template>
   <div
     v-if="subsidebarEnabled"
-    class="border-muted-200 dark:border-muted-700 dark:bg-muted-800 pointer-events-auto relative z-10 h-full w-[220px] border-r bg-white transition-all duration-300"
+    class="pointer-events-auto relative z-10 h-full w-55 border-r border-muted-200 bg-white transition-all duration-300 dark:border-muted-700 dark:bg-muted-800"
     :class="
       isOpen
         ? ''

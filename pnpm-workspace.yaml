@@ -1,3 +1,20 @@
 packages:
   - app
   - layers/*
+
+allowBuilds:
+  esbuild: true
+  vue-demi: true
+
+peerDependencyRules:
+  ignoreMissing:
+    - postcss
+    - vue
+    - vite
+    - '@unhead/vue'
+    - webpack
+
+overrides:
+  'eslint-plugin-sonarjs>minimatch': 11.0.10
+  'readdir-glob>minimatch': 11.0.10
+  tar: 8.0.3

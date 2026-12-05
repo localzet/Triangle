@@ -20,7 +20,7 @@ const { lg } = useTailwindBreakpoints()
       ]"
     >
       <span
-        class="bg-primary-500 absolute block h-0.5 w-full transition-all duration-300"
+        class="absolute block h-0.5 w-full bg-primary-500 transition-all duration-300"
         :class="[
           isOpen && lg
             ? 'top-1 max-w-[75%] -rotate-45 rtl:rotate-45'
@@ -31,7 +31,7 @@ const { lg } = useTailwindBreakpoints()
         ]"
       />
       <span
-        class="bg-primary-500 absolute top-1/2 block h-0.5 w-full max-w-[50%] transition-all duration-300"
+        class="absolute top-1/2 block h-0.5 w-full max-w-[50%] bg-primary-500 transition-all duration-300"
         :class="[
           isOpen && lg ? 'translate-x-4 opacity-0 rtl:-translate-x-4' : '',
           isMobileOpen && !lg
@@ -40,7 +40,7 @@ const { lg } = useTailwindBreakpoints()
         ]"
       />
       <span
-        class="bg-primary-500 absolute block h-0.5 w-full transition-all duration-300"
+        class="absolute block h-0.5 w-full bg-primary-500 transition-all duration-300"
         :class="[
           isOpen && lg
             ? 'bottom-1 max-w-[75%] rotate-45 rtl:-rotate-45'

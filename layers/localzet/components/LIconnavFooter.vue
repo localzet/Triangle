@@ -19,12 +19,12 @@ const year = new Date().getFullYear()
 
 <template>
   <footer
-    class="dark:bg-muted-900 border-muted-200 dark:border-muted-700 bg-muted-50 relative border-t"
+    class="relative border-t border-muted-200 bg-muted-50 dark:border-muted-700 dark:bg-muted-900"
   >
     <NuxtLink
       v-if="config?.logoSeparator?.component"
       to="/"
-      class="dark:bg-muted-900 bg-muted-50 absolute inset-x-0 -top-4 mx-auto flex h-9 w-14 items-center justify-center"
+      class="absolute inset-x-0 -top-4 mx-auto flex h-9 w-14 items-center justify-center bg-muted-50 dark:bg-muted-900"
     >
       <component
         :is="resolveComponentOrNative(config.logoSeparator.component)"
@@ -61,13 +61,13 @@ const year = new Date().getFullYear()
           :to="link.to"
           :rel="link.rel"
           :target="link.target"
-          class="text-muted-600 hover:text-primary-500 dark:text-muted-200 dark:hover:text-primary-400 text-sm transition-colors duration-300"
+          class="text-sm text-muted-600 transition-colors duration-300 hover:text-primary-500 dark:text-muted-200 dark:hover:text-primary-400"
         >
           {{ link.name }}
         </NuxtLink>
       </div>
       <div
-        class="text-muted-500 dark:text-muted-400 ltablet:w-1/5 ltablet:justify-end ltablet:mt-0 mt-6 flex w-full items-center justify-center text-sm lg:mt-0 lg:w-1/5 lg:justify-end"
+        class="ltablet:mt-0 ltablet:w-1/5 ltablet:justify-end mt-6 flex w-full items-center justify-center text-sm text-muted-500 lg:mt-0 lg:w-1/5 lg:justify-end dark:text-muted-400"
       >
         <span
           v-if="config?.copyright?.name && config?.copyright?.to"
@@ -78,7 +78,7 @@ const year = new Date().getFullYear()
             :to="config.copyright.to"
             target="_blank"
             rel="noopener"
-            class="text-muted-600 hover:text-primary-500 dark:text-muted-200 dark:hover:text-primary-400 text-sm transition-colors duration-300"
+            class="text-sm text-muted-600 transition-colors duration-300 hover:text-primary-500 dark:text-muted-200 dark:hover:text-primary-400"
           >
             {{ config.copyright.name }}
           </NuxtLink>

@@ -5,7 +5,7 @@ const props = defineProps<{
 </script>
 
 <template>
-  <div class="bg-muted-100 dark:bg-muted-900 min-h-screen pt-8">
+  <div class="min-h-screen bg-muted-100 pt-8 dark:bg-muted-900">
     <LError :error="props.error" />
   </div>
 </template>

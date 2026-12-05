@@ -13,12 +13,12 @@ const props = withDefaults(
 
 <template>
   <th
-    class="text-muted-700 dark:text-muted-400 text-left font-sans font-semibold tracking-wider"
+    class="text-left font-sans font-semibold tracking-wider text-muted-700 dark:text-muted-400"
     :class="[
       props.uppercase ? 'text-xs uppercase' : 'text-sm',
       props.spaced
-        ? 'border-muted-200 dark:border-muted-700 last:border-e-none dark:bg-muted-800 border-r bg-white px-4 py-5'
-        : 'bg-muted-50 dark:bg-muted-800 py-3',
+        ? 'last:border-e-none border-r border-muted-200 bg-white px-4 py-5 dark:border-muted-700 dark:bg-muted-800'
+        : 'bg-muted-50 py-3 dark:bg-muted-800',
     ]"
   >
     <slot />

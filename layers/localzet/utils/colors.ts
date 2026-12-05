@@ -12,5 +12,7 @@ const colors = [
 ] as const
 
 export function getRandomColor() {
+  // This palette is decorative and does not make security decisions.
+  // eslint-disable-next-line sonarjs/pseudo-random
   return colors[Math.floor(Math.random() * colors.length)]
 }
