@@ -57,7 +57,7 @@
     "eslint-plugin-tailwindcss": "4.4.0",
     "eslint-plugin-vue": "10.13.0",
     "eslint-plugin-vuejs-accessibility": "2.6.3",
-    "lint-staged": "17.6.3",
+    "lint-staged": "17.7.0",
     "npm-run-all2": "9.1.0",
     "rimraf": "6.1.4",
     "std-env": "4.3.0",
