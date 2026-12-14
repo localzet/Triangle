@@ -63,7 +63,7 @@
     "std-env": "4.3.0",
     "tailwindcss": "4.3.5",
     "typescript": "6.0.3",
-    "vue-tsc": "3.3.14"
+    "vue-tsc": "3.4.1"
   },
   "gitHooks": {
     "pre-commit": "lint-staged"
