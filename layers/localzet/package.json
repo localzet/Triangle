@@ -41,6 +41,6 @@
     "@nuxt/kit": "4.7.1",
     "@nuxt/schema": "4.7.1",
     "vue": "3.5.47",
-    "vue-router": "5.6.1"
+    "vue-router": "5.7.5"
   }
 }
